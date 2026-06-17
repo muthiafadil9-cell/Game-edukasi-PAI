@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Latihan PAI Kelas 1</title>
+
+<style>
+body{
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#4facfe,#00f2fe);
+margin:0;
+padding:20px;
+}
+
+.container{
+max-width:800px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,.2);
+}
+
+h1{
+text-align:center;
+color:#2c3e50;
+}
+
+#score{
+font-size:22px;
+font-weight:bold;
+text-align:center;
+margin:20px;
+}
+
+.question{
+font-size:22px;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+.option{
+display:block;
+width:100%;
+padding:15px;
+margin:10px 0;
+border:none;
+border-radius:10px;
+background:#ecf0f1;
+cursor:pointer;
+font-size:18px;
+text-align:left;
+}
+
+.option:hover{
+background:#d6eaf8;
+}
+
+.correct{
+background:#2ecc71 !important;
+color:white;
+}
+
+.wrong{
+background:#e74c3c !important;
+color:white;
+}
+
+#nextBtn{
+display:none;
+width:100%;
+padding:15px;
+font-size:18px;
+border:none;
+background:#3498db;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+#restartBtn{
+display:none;
+width:100%;
+padding:15px;
+font-size:18px;
+border:none;
+background:#27ae60;
+color:white;
+border-radius:10px;
+cursor:pointer;
+margin-top:10px;
+}
+
+.arab{
+font-size:28px;
+text-align:center;
+margin:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📚 Game Latihan PAI Kelas 1</h1>
+
+<div id="score"></div>
+
+<div id="quiz">
+
+<div id="question" class="question"></div>
+
+<div id="options"></div>
+
+<button id="nextBtn">Soal Berikutnya ➜</button>
+
+<button id="restartBtn">🔄 Main Lagi</button>
+
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+q:"Al-Qur’an diturunkan melalui Malaikat ....",
+a:["Munkar","Jibril","Mikail"],
+c:1
+},
+
+{
+q:"Surat Al-Fatihah terdiri dari .... ayat.",
+a:["7","6","5"],
+c:0
+},
+
+{
+q:"Rukun iman artinya ....",
+a:["Yakin kepada rasul","Orang yang beriman","Dasar kepercayaan dalam Islam"],
+c:2
+},
+
+{
+q:"Allah memberikan wahyu kepada para rasul. Wahyu artinya ....",
+a:["Utusan Allah","Umat manusia","Pesan kebenaran dari Allah"],
+c:2
+},
+
+{
+q:"Iman kepada kitab Allah dan hari kiamat merupakan rukun iman ke ....",
+a:["1 dan 2","2 dan 5","5 dan 6"],
+c:1
+},
+
+{
+q:"Ar-Rahman artinya ....",
+a:["Yang Maha Pemurah","Yang Maha Pengasih","Allah"],
+c:1
+},
+
+{
+q:"Kalimat yang diucapkan setelah mendapat nikmat makan adalah ....",
+a:["Bismillah","Alhamdulillah","Astaghfirullah"],
+c:1
+},
+
+{
+q:"Contoh sikap santun adalah ....",
+a:["Mencium tangan kedua orang tua","Sering bertengkar","Diam saat mainan direbut"],
+c:0
+},
+
+{
+q:"Puasa Ramadhan artinya ....",
+a:["Mensucikan diri","Tiang agama","Menahan makan dan minum"],
+c:2
+},
+
+{
+q:"Rukun Islam ke-4 dan ke-5 adalah ....",
+a:["Zakat dan Syahadat","Shalat dan Zakat","Zakat dan Haji"],
+c:2
+},
+
+{
+q:"Syahadat Rasul artinya ....",
+a:["Tiada Tuhan selain Allah",
+"Bersaksi Nabi Muhammad utusan Allah",
+"Percaya adanya rasul"],
+c:1
+},
+
+{
+q:"Lafaz berikut adalah Syahadat ....",
+a:["Tauhid","Rasul","Syahadat"],
+c:0
+},
+
+{
+q:"Mukjizat Nabi Musa adalah ....",
+a:["Membuat kapal besar",
+"Menghidupkan orang mati",
+"Membelah lautan dengan tongkat"],
+c:2
+},
+
+{
+q:"Mukjizat terbesar Nabi Muhammad adalah ....",
+a:["Doa","Al-Qur'an","Shalawat"],
+c:1
+},
+
+{
+q:"Sukun pada huruf hijaiyah berarti ....",
+a:["Dibaca nyaring","Dibaca dengung","Huruf mati"],
+c:2
+},
+
+{
+q:"Surat Al-Ikhlas diturunkan di kota ....",
+a:["Madinah","Makkah","Mesir"],
+c:1
+},
+
+{
+q:"Arti surat Al-Ikhlas adalah ....",
+a:["Perintah shalat","Keutamaan puasa","Keesaan Allah"],
+c:2
+},
+
+{
+q:"Jumlah Asmaul Husna adalah ....",
+a:["23","99","100"],
+c:1
+},
+
+{
+q:"Mengapa harus mengenal Asmaul Husna?",
+a:[
+"Agar bisa berbuat sesuka hati",
+"Agar selalu ingat sifat Allah",
+"Agar menjadi kaya"
+],
+c:1
+},
+
+{
+q:"Allah menyayangi orang yang ....",
+a:["Kafir","Syirik","Beriman"],
+c:2
+},
+
+{
+q:"Contoh sikap disiplin adalah ....",
+a:["Menjahili teman","Shalat tepat waktu","Senyum kepada semua orang"],
+c:1
+},
+
+{
+q:"Bersuci disebut juga ....",
+a:["Mencuci","Thaharah","Beralih-bersih"],
+c:1
+},
+
+{
+q:"Kapan harus bersuci?",
+a:["Saat terkena hadas","Saat makan","Saat mau main"],
+c:0
+},
+
+{
+q:"Jumlah gerakan wudhu adalah ....",
+a:["9","8","7"],
+c:1
+},
+
+{
+q:"Jumlah gerakan tayamum adalah ....",
+a:["4","5","6"],
+c:1
+}
+
+];
+
+questions.sort(()=>Math.random()-0.5);
+
+let current=0;
+let score=0;
+
+const q=document.getElementById("question");
+const ops=document.getElementById("options");
+const next=document.getElementById("nextBtn");
+const restart=document.getElementById("restartBtn");
+const scoreDiv=document.getElementById("score");
+
+function loadQuestion(){
+
+next.style.display="none";
+
+let item=questions[current];
+
+q.innerHTML=(current+1)+". "+item.q;
+
+ops.innerHTML="";
+
+item.a.forEach((choice,index)=>{
+
+let btn=document.createElement("button");
+
+btn.className="option";
+
+btn.innerText=choice;
+
+btn.onclick=()=>checkAnswer(index,btn);
+
+ops.appendChild(btn);
+
+});
+}
+
+function checkAnswer(index,btn){
+
+let item=questions[current];
+
+let buttons=document.querySelectorAll(".option");
+
+buttons.forEach(b=>b.disabled=true);
+
+if(index===item.c){
+
+btn.classList.add("correct");
+
+score++;
+
+}else{
+
+btn.classList.add("wrong");
+
+buttons[item.c].classList.add("correct");
+
+}
+
+next.style.display="block";
+}
+
+next.onclick=()=>{
+
+current++;
+
+if(current<questions.length){
+
+loadQuestion();
+
+}else{
+
+showResult();
+
+}
+
+};
+
+function showResult(){
+
+let nilai=Math.round(score/questions.length*100);
+
+q.innerHTML="🎉 Permainan Selesai";
+
+ops.innerHTML="";
+
+scoreDiv.innerHTML=
+"Skor Benar: "+score+
+" dari "+questions.length+
+"<br>Nilai: "+nilai;
+
+if(nilai>=80){
+
+q.innerHTML+="<br>🏆 Hebat!";
+
+}else if(nilai>=60){
+
+q.innerHTML+="<br>👍 Bagus!";
+
+}else{
+
+q.innerHTML+="<br>📖 Ayo belajar lagi!";
+}
+
+restart.style.display="block";
+}
+
+restart.onclick=()=>{
+
+location.reload();
+
+};
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
